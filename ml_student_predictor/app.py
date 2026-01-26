@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import joblib
 
@@ -7,10 +8,13 @@ st.set_page_config(page_title="Student Predictor", layout="centered")
 
 st.title("🎓 Student Marks & Result Predictor")
 
-# Load models
-lin_model = joblib.load("linear_model.pkl")
-log_model = joblib.load("logistic_model.pkl")
-scaler = joblib.load("scaler.pkl")
+# Load models safely (works on Streamlit Cloud)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+lin_model = joblib.load(os.path.join(BASE_DIR, "linear_model.pkl"))
+log_model = joblib.load(os.path.join(BASE_DIR, "logistic_model.pkl"))
+scaler = joblib.load(os.path.join(BASE_DIR, "scaler.pkl"))
+
 
 st.subheader("Enter Student Details")
 
@@ -30,3 +34,4 @@ if st.button("Predict"):
         st.success("Result: PASS")
     else:
         st.error("Result: FAIL")
+
